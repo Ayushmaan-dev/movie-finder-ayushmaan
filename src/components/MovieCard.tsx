@@ -1,14 +1,9 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { Movie } from "@/lib/types";
-import { useFavorites } from "@/lib/favorites-context";
+import { FavoriteButton } from "@/components/FavoriteButton";
 
 export function MovieCard({ movie }: { movie: Movie }) {
-  const { isFavorite, toggleFavorite } = useFavorites();
-  const favorited = isFavorite(movie.id);
-
   return (
     <div className="group relative flex flex-col overflow-hidden rounded-xl bg-zinc-900 shadow-sm ring-1 ring-zinc-800 transition hover:ring-zinc-600">
       <Link href={`/movie/${movie.id}`} className="block">
@@ -29,21 +24,7 @@ export function MovieCard({ movie }: { movie: Movie }) {
         </div>
       </Link>
 
-      {/* Favorite toggle — stopPropagation so clicking the heart doesn't
-          also trigger the parent Link navigation underneath it */}
-      <button
-        onClick={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          toggleFavorite(movie);
-        }}
-        aria-label={favorited ? "Remove from favorites" : "Add to favorites"}
-        className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-lg backdrop-blur transition hover:bg-black/80"
-      >
-        <span className={favorited ? "text-red-500" : "text-white/80"}>
-          {favorited ? "♥" : "♡"}
-        </span>
-      </button>
+      <FavoriteButton movie={movie} size="card" />
 
       <div className="flex flex-1 flex-col gap-1 p-3">
         <h3 className="line-clamp-2 text-sm font-medium text-zinc-100">

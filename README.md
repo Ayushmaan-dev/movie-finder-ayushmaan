@@ -12,9 +12,9 @@ This project uses the **[OMDb API](https://www.omdbapi.com/)** rather than TMDB.
 
 - **Browse** — responsive grid (2–6 columns depending on screen size) showing poster, title, year, and rating
 - **Search** — debounced live search against the OMDb API (no results spam on every keystroke)
-- **Pagination** — manual Next/Previous buttons, exactly 12 results per page (no infinite scroll)
+- **Pagination** — manual Next/Previous buttons, exactly 12 results per page (no infinite scroll), on both the Browse and Favorites tabs
 - **Details** — dedicated page per movie (`/movie/[id]`) with full plot, cast, director, runtime, genre
-- **Favorites** — heart icon toggle on cards and detail page, persisted to `localStorage`, survives page reload
+- **Favorites** — heart icon toggle (with a subtle pop animation) on cards and detail page, persisted to `localStorage`, survives page reload. A dedicated Favorites tab on the home page shows your full saved collection, paginated the same way as Browse.
 - **States** — loading skeletons, error state with retry, empty state for no search results
 
 ## Getting started locally

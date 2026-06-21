@@ -6,13 +6,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { OmdbDetail } from "@/lib/types";
 import { getMovieDetail } from "@/lib/omdb";
-import { useFavorites } from "@/lib/favorites-context";
+import { FavoriteButton } from "@/components/FavoriteButton";
 import { ErrorState } from "@/components/States";
 
 export default function MovieDetailPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { isFavorite, toggleFavorite } = useFavorites();
 
   const [movie, setMovie] = useState<OmdbDetail | null>(null);
   const [status, setStatus] = useState<"loading" | "error" | "success">("loading");
@@ -90,8 +89,6 @@ export default function MovieDetailPage() {
         : null,
   };
 
-  const favorited = isFavorite(movie.imdbID);
-
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
       <Link href="/" className="text-sm text-zinc-400 hover:text-zinc-200">
@@ -121,15 +118,7 @@ export default function MovieDetailPage() {
               {movie.Title}{" "}
               <span className="font-normal text-zinc-500">({movie.Year})</span>
             </h1>
-            <button
-              onClick={() => toggleFavorite(favoriteShape)}
-              aria-label={favorited ? "Remove from favorites" : "Add to favorites"}
-              className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-zinc-800 text-xl hover:bg-zinc-700"
-            >
-              <span className={favorited ? "text-red-500" : "text-zinc-400"}>
-                {favorited ? "♥" : "♡"}
-              </span>
-            </button>
+            <FavoriteButton movie={favoriteShape} size="detail" />
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-zinc-400">
